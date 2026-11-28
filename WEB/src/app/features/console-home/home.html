@@ -1,0 +1,288 @@
+<main
+  class="console-home"
+  [attr.data-theme]="store.selected().theme"
+  [attr.data-ps4-theme]="store.ps4Theme()"
+  [attr.data-focus-area]="store.focusArea()"
+  [class.has-project-bg]="backgrounds().length > 0 && !!backgroundTarget()"
+>
+  <!-- Fundo Azul Flow Autêntico do PS4 (como na imagem de referência) -->
+  <div class="ps4-flow-bg" aria-hidden="true">
+    <svg class="flow-svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="flow-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3c98ff" stop-opacity="0" />
+          <stop offset="50%" stop-color="#58b0ff" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#70beff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="flow-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1f6ce0" stop-opacity="0" />
+          <stop offset="55%" stop-color="#4aa4ff" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#2c80f0" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path class="flow-ribbon ribbon-1" d="M-120,520 C240,360 560,680 960,480 C1220,350 1380,430 1560,360 L1560,440 C1380,510 1210,430 950,560 C550,760 230,440 -120,600 Z" fill="url(#flow-grad-1)" />
+      <path class="flow-ribbon ribbon-2" d="M-120,630 C300,500 620,760 1040,560 C1280,445 1420,510 1560,450 L1560,510 C1420,570 1270,510 1030,625 C610,825 290,565 -120,695 Z" fill="url(#flow-grad-2)" />
+    </svg>
+    <div class="flow-particles"></div>
+  </div>
+
+  <!-- Fundo dinâmico por projeto (com fade suave quando selecionado) -->
+  <div class="backgrounds" aria-hidden="true">
+    @for (bg of backgrounds(); track bg.url) {
+      <img
+        class="scene"
+        [class.active]="backgroundTarget() === bg.url"
+        [src]="bg.url"
+        [style.object-position]="bg.position"
+        alt=""
+        decoding="async"
+      >
+    }
+  </div>
+  <div class="scene-shade" aria-hidden="true"></div>
+
+  <!-- Barra de Funções Superior (Exatamente como na referência do PS4) -->
+  <header
+    class="ps4-function-bar"
+    [class.focused]="store.focusArea() === 'function'"
+  >
+    <div class="ps4-status-left">
+      <span class="ps4-plus-icon" title="PlayStation Plus">
+        <ui-icon name="plus" />
+      </span>
+      <button
+        class="ps4-info-icon"
+        aria-label="Novidades"
+        (click)="showPanel('settings')"
+        title="Novidades"
+      >
+        <ui-icon name="info" />
+      </button>
+    </div>
+
+    <nav class="ps4-function-items" aria-label="Funções do PS4">
+      <button
+        aria-label="Mídia"
+        [class.active]="store.tab() === 'media'"
+        (click)="store.setTab('media')"
+        title="Biblioteca de Mídia"
+      >
+        <ui-icon name="folder" />
+      </button>
+
+      <button
+        aria-label="Pesquisar aplicativos"
+        (click)="showPanel('search')"
+        title="Pesquisar aplicativos"
+      >
+        <ui-icon name="search" />
+      </button>
+
+      <a
+        routerLink="/about"
+        class="ps4-user-btn"
+        aria-label="Perfil do usuário"
+        title="Perfil do Usuário"
+      >
+        <span class="ps4-user-face">
+          <span class="face-eye left"></span>
+          <span class="face-eye right"></span>
+          <span class="face-mouth"></span>
+        </span>
+        <span class="user-text">User</span>
+      </a>
+
+      <button
+        aria-label="Troféus"
+        (click)="navigateTo('/technologies')"
+        title="Troféus"
+      >
+        <ui-icon name="trophy" />
+      </button>
+
+      <button
+        aria-label="Configurações"
+        (click)="showPanel('settings')"
+        title="Configurações"
+      >
+        <ui-icon name="settings" />
+      </button>
+    </nav>
+
+    <div class="ps4-clock-area">
+      <time>{{ clock() }}</time>
+    </div>
+  </header>
+
+  <!-- Faixa de Conteúdo (Cards Quadrados Autênticos do PS4) -->
+  <section class="ps4-content-area" aria-label="Conteúdo">
+    <div class="app-strip" #strip>
+      <div
+        class="selection-ring"
+        aria-hidden="true"
+        [class.dimmed]="store.focusArea() !== 'content'"
+        [style.transform]="'translate3d(' + ringX() + 'px, 0, 0)'"
+      ></div>
+
+      @for (app of store.apps(); track app.id) {
+        <div class="tile-slot" [class.selected]="store.selected().id === app.id">
+          <button
+            [class]="'app-tile ' + app.theme"
+            [class.selected]="store.selected().id === app.id"
+            [attr.aria-label]="app.title"
+            [attr.aria-pressed]="store.selected().id === app.id"
+            [attr.data-id]="app.id"
+            (click)="select(app.id)"
+            (dblclick)="open()"
+            (focus)="select(app.id)"
+          >
+            <span class="tile-art">
+              @if (app.coverImage) {
+                <img
+                  [src]="app.coverImage"
+                  [alt]="app.title"
+                  (error)="imageFallback($event)"
+                >
+              } @else {
+                <!-- Card do Sistema: Ícone vetorial independente, nítido e elegante -->
+                <div class="system-square-tile">
+                  <div class="square-icon-wrap">
+                    <ui-icon [name]="app.iconName" />
+                  </div>
+                  <span class="square-tile-title">{{ app.title }}</span>
+                </div>
+              }
+            </span>
+          </button>
+
+          @if (store.selected().id === app.id) {
+            <!-- Botão Iniciar / Start fixado na base do card ativo -->
+            <button
+              class="tile-start-bar"
+              (click)="open()"
+              [attr.aria-label]="app.isProject ? 'Explorar projeto' : 'Abrir aplicativo'"
+            >
+              <span>{{ app.isProject ? 'Start' : 'Abrir' }}</span>
+            </button>
+
+            <!-- Título do item ativo posicionado à direita do card selecionado -->
+            <div class="ps4-active-title home-spotlight" [attr.data-selected]="app.id">
+              <h1>{{ app.title }}</h1>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Banner de descrição inferior (Exatamente igual ao do PS4 na referência: ícone de globo + texto) -->
+    <div class="ps4-info-banner home-spotlight" [attr.data-selected]="store.selected().id">
+      <div class="banner-icon">
+        <ui-icon name="globe" />
+      </div>
+      <div class="banner-text">
+        <p>{{ store.selected().description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé do PS4 (Limpo, sem símbolos de O ou X) -->
+  <footer class="ps4-footer">
+    <div class="ps4-prompts">
+      <span class="prompt-text">
+        <strong>Enter</strong> Iniciar
+      </span>
+      <span class="prompt-divider">·</span>
+      <span class="prompt-text">
+        <strong>Esc</strong> Voltar
+      </span>
+      <span class="prompt-divider hide-mobile">·</span>
+      <span class="prompt-text hide-mobile">
+        <strong>Setas</strong> Navegar
+      </span>
+    </div>
+
+    <div class="ps4-user-footer">
+      <span class="ps4-user-face-mini">
+        <span class="face-eye left"></span>
+        <span class="face-eye right"></span>
+        <span class="face-mouth"></span>
+      </span>
+      <span>User</span>
+    </div>
+  </footer>
+
+  <!-- Painel do Sistema (Pesquisa / Configurações) -->
+  @if (panel()) {
+    <div class="modal-backdrop" (click)="closePanel()">
+      <section
+        class="system-panel"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="panel() === 'search' ? 'Pesquisa' : 'Configurações'"
+        (click)="$event.stopPropagation()"
+      >
+        <button class="panel-close" aria-label="Fechar" (click)="closePanel()">×</button>
+        @if (panel() === 'search') {
+          <h2>Pesquisar</h2>
+          <input
+            #searchInput
+            aria-label="Pesquisar aplicativos"
+            placeholder="Pesquisar projetos e seções"
+            [value]="query()"
+            (input)="query.set($any($event.target).value)"
+          >
+          @for (app of allApps; track app.id) {
+            @if (app.title.toLocaleLowerCase().includes(query().toLocaleLowerCase())) {
+              <a [routerLink]="app.route" class="search-result">
+                <span>{{ app.title }}</span>
+                <span class="result-arrow">↗</span>
+              </a>
+            }
+          }
+        } @else {
+          <h2>Configurações do PS4</h2>
+          <div class="settings-list">
+            <div class="setting-row">
+              <div>
+                <strong>Tema</strong>
+                <p>Alterna entre o Azul Flow clássico e Midnight.</p>
+              </div>
+              <button class="ps4-toggle-btn" (click)="store.toggleTheme()">
+                {{ store.ps4Theme() === 'flow-blue' ? 'Azul Flow' : 'Midnight' }}
+              </button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <strong>Efeitos sonoros</strong>
+                <p>Sons de navegação do console.</p>
+              </div>
+              <button class="ps4-toggle-btn" (click)="store.toggleSound()">
+                {{ store.soundEnabled() ? 'Ativado' : 'Desativado' }}
+              </button>
+            </div>
+            <div class="setting-row static">
+              <div>
+                <strong>Movimento reduzido</strong>
+                <p>Acompanha a preferência do dispositivo.</p>
+              </div>
+              <span class="setting-value">{{ store.reducedMotion() ? 'Ativado' : 'Desativado' }}</span>
+            </div>
+            <div class="setting-row static">
+              <div>
+                <strong>Controle</strong>
+                <p>Gamepad API para controles USB / Bluetooth.</p>
+              </div>
+              <span class="setting-value">
+                {{ store.controller() ? 'conectado (mapeamento padrão)' : 'não detectado' }}
+              </span>
+            </div>
+          </div>
+          <a routerLink="/" class="ps4-action-link">
+            <span>Trocar usuário</span>
+            <ui-icon name="power" />
+          </a>
+        }
+      </section>
+    </div>
+  }
+</main>

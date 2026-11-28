@@ -1,0 +1,738 @@
+/* Layout fiel à tela de referência do PlayStation 4 Dynamic Menu */
+:host {
+  display: block;
+}
+
+.console-home {
+  --tile-size: clamp(96px, 11vw, 154px);
+  --selected-size: calc(var(--tile-size) * 1.5);
+  --ps4-blue-top: #0a4ebd;
+  --ps4-blue-mid: #052c78;
+  --ps4-blue-deep: #02143d;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ps4-blue-deep);
+  color: #ffffff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+}
+
+.console-home[data-ps4-theme='midnight'] {
+  --ps4-blue-top: #152238;
+  --ps4-blue-mid: #0b1526;
+  --ps4-blue-deep: #040812;
+}
+
+/* =========================================
+   1. Fundo Azul Flow Autêntico do PS4
+   ========================================= */
+.ps4-flow-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 70% at 75% 20%, rgba(70, 160, 255, 0.38), transparent 65%),
+    radial-gradient(ellipse 75% 60% at 20% 85%, rgba(10, 100, 220, 0.3), transparent 60%),
+    linear-gradient(160deg, var(--ps4-blue-top) 0%, var(--ps4-blue-mid) 48%, var(--ps4-blue-deep) 100%);
+}
+
+.flow-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.flow-ribbon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ribbon-1 { animation: ps4-flow-a 22s ease-in-out infinite alternate; }
+.ribbon-2 { animation: ps4-flow-b 28s ease-in-out infinite alternate; }
+
+.flow-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 30%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 42% 68%, #a0d4ff, transparent),
+    radial-gradient(2px 2px at 70% 25%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, #b0dcff, transparent);
+  background-size: 420px 300px;
+}
+
+@keyframes ps4-flow-a {
+  0% { transform: translate3d(-1.5%, -1%, 0); }
+  100% { transform: translate3d(2%, 2%, 0); }
+}
+
+@keyframes ps4-flow-b {
+  0% { transform: translate3d(1.5%, 1%, 0); }
+  100% { transform: translate3d(-2%, -1.5%, 0); }
+}
+
+/* =========================================
+   2. Fundo Dinâmico por Projeto
+   ========================================= */
+.backgrounds,
+.scene,
+.scene-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backgrounds { z-index: -3; }
+
+.scene {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.scene.active { opacity: 1; }
+
+.scene-shade {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  background:
+    linear-gradient(180deg, rgba(2, 20, 60, 0.72) 0%, rgba(2, 16, 48, 0.3) 30%, rgba(2, 14, 42, 0.6) 70%, rgba(0, 10, 30, 0.92) 100%),
+    linear-gradient(90deg, rgba(0, 16, 48, 0.55) 0%, transparent 60%);
+}
+
+.console-home.has-project-bg .scene-shade { opacity: 1; }
+
+/* =========================================
+   3. Barra Superior (Function Bar - PS4 Oficial)
+   ========================================= */
+.ps4-function-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4.5% 10px;
+  color: #ffffff;
+}
+
+.ps4-status-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ps4-plus-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: #f7b500; /* Amarelo dourado clássico da PS Plus */
+}
+
+.ps4-plus-icon ui-icon { width: 22px; height: 22px; }
+
+.ps4-info-icon {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  color: #ffffff;
+  opacity: 0.9;
+  transition: opacity 150ms ease;
+}
+
+.ps4-info-icon:hover { opacity: 1; }
+.ps4-info-icon ui-icon { width: 22px; height: 22px; }
+
+.ps4-function-items {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.5vw, 36px);
+}
+
+.ps4-function-items button,
+.ps4-function-items a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  opacity: 0.9;
+  padding: 4px 6px;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.ps4-function-items button:hover,
+.ps4-function-items button:focus-visible,
+.ps4-function-items a:hover,
+.ps4-function-items a:focus-visible {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.ps4-function-items ui-icon { width: 24px; height: 24px; }
+
+/* Rosto do usuário como na referência do PS4 */
+.ps4-user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.ps4-user-face {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1.8px solid #ffffff;
+  display: block;
+}
+
+.ps4-user-face .face-eye {
+  position: absolute;
+  top: 5px;
+  width: 3px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.ps4-user-face .face-eye.left { left: 4px; }
+.ps4-user-face .face-eye.right { right: 4px; }
+
+.ps4-user-face .face-mouth {
+  position: absolute;
+  bottom: 4px;
+  left: 5px;
+  width: 10px;
+  height: 4px;
+  border-bottom: 1.8px solid #ffffff;
+  border-radius: 0 0 6px 6px;
+}
+
+.user-text {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.ps4-clock-area time {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   4. Faixa de Conteúdo (Cards Quadrados)
+   ========================================= */
+.ps4-content-area {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(38px, 9svh, 92px);
+}
+
+.app-strip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  padding: 10px 6% 60px 8.5%;
+  min-height: calc(var(--selected-size) + 90px);
+}
+
+.app-strip::-webkit-scrollbar { display: none; }
+
+/* Moldura de seleção do PS4: contorno branco fino e nítido com brilho suave */
+.selection-ring {
+  position: absolute;
+  top: 6px;
+  left: -4px;
+  width: calc(var(--selected-size) + 8px);
+  height: calc(var(--selected-size) + 48px);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 18px rgba(110, 195, 255, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform;
+  transition: transform 340ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+  animation: ps4-ring-glow 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes ps4-ring-glow {
+  from {
+    box-shadow: 0 0 14px rgba(100, 185, 255, 0.38), inset 0 0 8px rgba(255, 255, 255, 0.1);
+  }
+  to {
+    box-shadow: 0 0 26px rgba(130, 210, 255, 0.68), inset 0 0 14px rgba(255, 255, 255, 0.22);
+  }
+}
+
+.selection-ring.dimmed { opacity: 0.4; animation: none; }
+
+.tile-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--tile-size);
+}
+
+.tile-slot.selected {
+  flex: 0 0 var(--selected-size);
+  z-index: 4;
+}
+
+.app-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  padding: 0;
+  text-align: left;
+  will-change: transform;
+}
+
+.app-tile.selected {
+  width: var(--selected-size);
+  height: var(--selected-size);
+}
+
+.app-tile:focus-visible { outline: none; }
+
+.tile-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile-size);
+  height: var(--tile-size);
+  background: #0d4694;
+  overflow: hidden;
+  transform-origin: top left;
+  will-change: transform;
+  filter: brightness(0.84);
+  box-shadow: 0 6px 18px rgba(0, 6, 22, 0.32);
+  transition:
+    transform 340ms cubic-bezier(.22, 1, .36, 1),
+    filter 340ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 340ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.app-tile:hover .tile-art {
+  filter: brightness(0.95);
+}
+
+.app-tile.selected .tile-art {
+  transform: scale(1.5);
+  filter: brightness(1);
+  box-shadow: 0 14px 36px rgba(0, 6, 26, 0.56);
+}
+
+.app-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene[src$='/vetra-logo.png'] {
+  object-fit: contain;
+  background: #080d1a;
+  padding: 8%;
+}
+
+.app-tile.pudd img {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 10%;
+}
+
+.app-tile.vetra-ai img {
+  object-fit: contain;
+  background: #000000;
+  padding: 10%;
+}
+
+/* Design dos cards do sistema no estilo PS4 (azul puro com ícone vetorial independente no centro) */
+.system-square-tile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #1656ad 0%, #0c3e80 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px;
+}
+
+.square-icon-wrap {
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.square-icon-wrap ui-icon {
+  width: calc(var(--tile-size) * 0.4);
+  height: calc(var(--tile-size) * 0.4);
+}
+
+.square-tile-title {
+  font-size: calc(var(--tile-size) * 0.095);
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90%;
+}
+
+/* Barra inferior Start / Iniciar acoplada à base do card ativo, acompanhando a expansão 1:1 */
+.tile-start-bar {
+  width: var(--selected-size);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #002766;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transform-origin: top left;
+  will-change: transform, opacity;
+  animation: ps4-start-reveal 340ms cubic-bezier(.22, 1, .36, 1) both;
+  transition: background 150ms ease;
+}
+
+@keyframes ps4-start-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--tile-size) - var(--selected-size)), 0) scaleX(0.6667);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+.tile-start-bar:hover,
+.tile-start-bar:focus-visible {
+  background: #003e9e;
+}
+
+/* Título em destaque ao lado do card ativo (como "PlayStation Store" na referência) */
+.ps4-active-title {
+  position: absolute;
+  left: calc(var(--selected-size) + 20px);
+  top: calc(var(--tile-size) + 26px);
+  white-space: nowrap;
+  animation: ps4-title-in 320ms cubic-bezier(.22, 1, .36, 1) 50ms both;
+}
+
+.ps4-active-title h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 300;
+  letter-spacing: -0.3px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+@keyframes ps4-title-in {
+  from { opacity: 0; transform: translate3d(-10px, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* =========================================
+   5. Banner de Informações Inferior (PS4 Globe Layout)
+   ========================================= */
+.ps4-info-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 8.5%;
+  margin-top: clamp(28px, 6svh, 60px);
+  max-width: 980px;
+}
+
+.banner-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.banner-icon ui-icon { width: 38px; height: 38px; }
+
+.banner-text p {
+  margin: 0;
+  font-size: clamp(14px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: #f0f6ff;
+  font-weight: 300;
+  text-shadow: 0 1px 8px rgba(0, 8, 28, 0.6);
+}
+
+/* =========================================
+   6. Rodapé do PS4 (Limpo, sem símbolos O/X)
+   ========================================= */
+.ps4-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4.5%;
+  font-size: 13px;
+  color: #d6e8ff;
+  background: linear-gradient(0deg, rgba(0, 12, 36, 0.75), transparent);
+}
+
+.ps4-prompts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-text strong {
+  font-weight: 500;
+  color: #ffffff;
+  margin-right: 4px;
+}
+
+.prompt-divider {
+  opacity: 0.45;
+  font-size: 16px;
+}
+
+.ps4-user-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps4-user-face-mini {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  border: 1.5px solid #ffffff;
+  display: inline-block;
+}
+
+.ps4-user-face-mini .face-eye {
+  position: absolute;
+  top: 4px;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.ps4-user-face-mini .face-eye.left { left: 3px; }
+.ps4-user-face-mini .face-eye.right { right: 3px; }
+
+.ps4-user-face-mini .face-mouth {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  width: 8px;
+  height: 3px;
+  border-bottom: 1.5px solid #ffffff;
+  border-radius: 0 0 4px 4px;
+}
+
+/* =========================================
+   7. Painel do Sistema (Configurações / Busca)
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 8, 26, 0.65);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.system-panel {
+  width: min(440px, 100%);
+  padding: 68px 32px 32px;
+  overflow: auto;
+  background: linear-gradient(180deg, #07265a 0%, #031438 100%);
+  border-left: 1px solid rgba(145, 206, 255, 0.3);
+  position: relative;
+  color: #ffffff;
+}
+
+.system-panel h2 {
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.panel-close {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  font-size: 28px;
+  padding: 6px 10px;
+  color: #ffffff;
+}
+
+.system-panel input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(155, 210, 255, 0.4);
+  padding: 13px;
+  color: #ffffff;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(155, 210, 255, 0.16);
+  transition: background 150ms ease;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: rgba(50, 130, 240, 0.22);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(155, 210, 255, 0.14);
+}
+
+.setting-row strong {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.setting-row p {
+  margin: 0;
+  font-size: 12px;
+  color: #bdd6f2;
+}
+
+.ps4-toggle-btn {
+  padding: 7px 15px;
+  border: 1px solid rgba(180, 224, 255, 0.65);
+  background: rgba(30, 100, 205, 0.35);
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.ps4-toggle-btn:hover { background: rgba(40, 120, 235, 0.6); }
+
+.setting-value {
+  font-size: 12px;
+  color: #9eccff;
+  text-align: right;
+}
+
+.ps4-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  border: 1px solid #ffffff;
+  background: rgba(30, 105, 215, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.ps4-action-link ui-icon { width: 18px; height: 18px; }
+
+/* =========================================
+   8. Responsividade
+   ========================================= */
+@media (max-width: 640px) {
+  .console-home {
+    --tile-size: 86px;
+    min-height: 620px;
+  }
+
+  .ps4-function-bar {
+    padding: 12px 5%;
+  }
+
+  .ps4-status-left { gap: 14px; }
+  .ps4-function-items { gap: 12px; }
+  .user-text { display: none; }
+  .ps4-clock-area time { font-size: 16px; }
+
+  .ps4-content-area {
+    margin-top: 26px;
+  }
+
+  .app-strip {
+    padding: 10px 6% 160px 6%;
+    min-height: 280px;
+  }
+
+  .ps4-active-title {
+    left: 0;
+    top: calc(var(--selected-size) + 48px);
+  }
+
+  .ps4-info-banner {
+    padding: 0 6%;
+    margin-top: 14px;
+  }
+
+  .banner-icon { display: none; }
+
+  .hide-mobile,
+  .ps4-user-footer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
