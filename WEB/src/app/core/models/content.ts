@@ -34,6 +34,9 @@ export interface Experience {
   company: string;
   role: string;
   period: string;
+  location?: string;
+  current?: boolean;
+  logo?: string;
   responsibilities: string[];
   technologies: string[];
   results?: string;

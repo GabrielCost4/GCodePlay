@@ -75,7 +75,34 @@ export const projects: PortfolioProject[] = [
   },
 ];
 
-export const experience: Experience[] = [];
+export const experience: Experience[] = [
+  {
+    role: 'Desenvolvedor de Software',
+    company: 'Zella Sistemas - YMS · Estágio',
+    period: 'jun. de 2026 – o momento',
+    location: 'Barra Bonita, SP · Presencial',
+    current: true,
+    logo: '/images/experience/zella-logo.jpg',
+    responsibilities: [
+      'Módulo de gestão documental com modelagem de banco e criptografia de arquivos (AES-256-GCM, Envelope Encryption e certificados X.509).',
+      'Relatórios de estoque e indicadores com consultas SQL e integração entre back-end e front-end.',
+      'Rotinas de importação e exportação em Excel com validações e tratamento de inconsistências.',
+      'Evolução de agentes de IA com LLMs e modelos multimodais, integração com APIs externas e roteamento entre múltiplos agentes.',
+    ],
+    technologies: [
+      'Angular',
+      'TypeScript',
+      'C#',
+      'ASP.NET Core',
+      'Entity Framework Core',
+      'SQL Server',
+      'Git',
+      'Clean Architecture',
+      'CQRS',
+      'LLMs & IA Multimodal',
+    ],
+  },
+];
 export const education: { institution: string; course: string; period: string }[] = [];
 export const contacts: ContactLink[] = [];
 

@@ -632,6 +632,163 @@ import { ConsoleStore } from '../../core/state/console.store';
             </span>
           </div>
         </footer>
+      } @else if (page === 'experience') {
+        <header class="tech-function-bar">
+          <div class="tech-status-left">
+            <span class="tech-plus-icon" title="Plus">
+              <ui-icon name="plus" />
+            </span>
+            <button
+              type="button"
+              class="tech-info-icon"
+              aria-label="Voltar à Home"
+              (click)="back()"
+              title="Voltar à Home"
+            >
+              <ui-icon name="info" />
+            </button>
+          </div>
+
+          <nav class="tech-function-items" aria-label="Navegação principal">
+            <button
+              type="button"
+              aria-label="Mídia"
+              (click)="goToHomeTab('media')"
+              title="Biblioteca de Mídia"
+            >
+              <ui-icon name="folder" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Pesquisar aplicativos"
+              (click)="openHomePanel('search')"
+              title="Pesquisar aplicativos"
+            >
+              <ui-icon name="search" />
+            </button>
+
+            <a
+              routerLink="/about"
+              class="tech-user-btn"
+              aria-label="Perfil do usuário"
+              title="Perfil do Usuário"
+            >
+              <span class="tech-user-face">
+                <span class="face-eye left"></span>
+                <span class="face-eye right"></span>
+                <span class="face-mouth"></span>
+              </span>
+              <span class="user-text">User</span>
+            </a>
+
+            <a
+              routerLink="/technologies"
+              aria-label="Minhas tecnologias"
+              title="Minhas tecnologias"
+            >
+              <ui-icon name="trophy" />
+            </a>
+
+            <button
+              type="button"
+              aria-label="Configurações"
+              (click)="openHomePanel('settings')"
+              title="Configurações"
+            >
+              <ui-icon name="settings" />
+            </button>
+          </nav>
+
+          <div class="tech-clock-area">
+            <time>{{ clock() }}</time>
+          </div>
+        </header>
+
+        <section class="exp-stage" aria-labelledby="exp-page-title">
+          <div class="exp-page-head">
+            <span class="exp-head-bar" aria-hidden="true"></span>
+            <div>
+              <h1 id="exp-page-title">Experiência profissional</h1>
+              <p class="exp-subtitle">Trajetória e entregas em ambiente corporativo.</p>
+            </div>
+          </div>
+
+          <div class="exp-list">
+            @for (item of experience; track $index) {
+              <article class="exp-card">
+                <header class="exp-card-top">
+                  <div class="exp-identity">
+                    @if (item.logo) {
+                      <img class="exp-logo" [src]="item.logo" [alt]="'Logo ' + item.company" width="56" height="56">
+                    } @else {
+                      <span class="exp-monogram" aria-hidden="true">{{ item.company.slice(0, 1) }}</span>
+                    }
+                    <div class="exp-titles">
+                      <h2>{{ item.role }}</h2>
+                      <p class="exp-company">{{ item.company }}</p>
+                      <div class="exp-loc-row">
+                        <span class="exp-loc-item">
+                          <ui-icon name="mapPin" />
+                          <span>Barra Bonita, SP</span>
+                        </span>
+                        <span class="exp-loc-divider" aria-hidden="true"></span>
+                        <span class="exp-loc-item">
+                          <ui-icon name="monitor" />
+                          <span>Presencial</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="exp-time">
+                    <span class="exp-period">
+                      <ui-icon name="calendar" />
+                      <span>{{ item.period }}</span>
+                    </span>
+                    @if (item.current) {
+                      <span class="exp-live"><span class="exp-live-dot" aria-hidden="true"></span>Atual</span>
+                    }
+                  </div>
+                </header>
+
+                <div class="exp-section">
+                  <h3 class="exp-section-title">
+                    <ui-icon name="layers" />
+                    <span>Principais entregas</span>
+                  </h3>
+
+                  <div class="exp-grid">
+                    @for (task of item.responsibilities; track task; let i = $index) {
+                      <div class="exp-item">
+                        <span class="exp-item-num">0{{ i + 1 }}</span>
+                        <p>{{ task }}</p>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="exp-section exp-section-stack">
+                  <h3 class="exp-section-title">
+                    <ui-icon name="code" />
+                    <span>Tecnologias e práticas</span>
+                  </h3>
+
+                  <div class="exp-stack" aria-label="Tecnologias e práticas">
+                    @for (tech of item.technologies; track tech) {
+                      <span>{{ tech }}</span>
+                    }
+                  </div>
+                </div>
+              </article>
+            } @empty {
+              <article class="exp-card exp-empty">
+                <h2>Trajetória em preparação</h2>
+                <p>As experiências profissionais ainda não foram cadastradas.</p>
+              </article>
+            }
+          </div>
+        </section>
       } @else {
         <!-- Demais telas internas do sistema -->
         <header class="content-header">
