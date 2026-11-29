@@ -44,6 +44,27 @@ import { ConsoleStore } from '../../core/state/console.store';
           </aside>
         }
 
+        <!-- Balão de aviso amarelo (canto superior direito) -->
+        @if (mediaNoticeVisible()) {
+          <aside class="ps4-media-toast" role="status" aria-live="polite">
+            <div class="media-toast-icon" aria-hidden="true">
+              <ui-icon name="alertTriangle" />
+            </div>
+            <div class="media-toast-copy">
+              <span class="media-toast-kicker">Em breve</span>
+              <strong>No momento este projeto ainda não tem uma demonstração!</strong>
+            </div>
+            <button
+              type="button"
+              class="media-toast-close"
+              aria-label="Fechar aviso"
+              (click)="closeMediaNotice()"
+            >
+              <ui-icon name="close" />
+            </button>
+          </aside>
+        }
+
         <!-- Tela de Projeto estilo PS4 Store / Detalhes -->
         <section [class]="'ps4-project-hero project-' + project.id">
           <div

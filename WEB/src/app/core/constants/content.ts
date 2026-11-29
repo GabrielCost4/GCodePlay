@@ -73,6 +73,25 @@ export const projects: PortfolioProject[] = [
     featured: true,
     order: 2,
   },
+  {
+    id: 'ruaz',
+    slug: 'ruaz',
+    title: 'RUAZ',
+    shortDescription: 'Plataforma de e-commerce pensada para performance, consistência de estoque e arquitetura limpa.',
+    description: 'O RUAZ é um projeto que tem como produto um e-commerce funcional, rápido e eficaz. Serve para praticar testes unitários, RabbitMQ, Clean Architecture e separação de responsabilidades.',
+    objective: 'Construir um e-commerce seguro e escalável com controle de concorrência em pedidos e estoque, utilizando RabbitMQ para processamento assíncrono em filas.',
+    coverImage: '/images/projects/ruaz-logo.jpg',
+    backgroundImage: '/images/projects/ruaz-logo.jpg',
+    backgroundPosition: 'center center',
+    screenshots: [],
+    technologies: ['Angular', 'TypeScript', 'C#', '.NET', 'PostgreSQL', 'Docker', 'RabbitMQ'],
+    features: [],
+    status: 'development',
+    trophyTitle: 'RUAZ desbloqueado!',
+    githubUrl: 'https://github.com/GabrielCost4/RUAZ',
+    featured: true,
+    order: 3,
+  },
 ];
 
 export const experience: Experience[] = [
