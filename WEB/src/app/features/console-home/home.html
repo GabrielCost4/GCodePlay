@@ -41,41 +41,20 @@
   </div>
   <div class="scene-shade" aria-hidden="true"></div>
 
-  <!-- Barra de Funções Superior (Exatamente como na referência do PS4) -->
+  <!-- Barra de Funções Superior (Fiel à tela real do PS4) -->
   <header
     class="ps4-function-bar"
     [class.focused]="store.focusArea() === 'function'"
   >
-    <div class="ps4-status-left">
-      <span class="ps4-plus-icon" title="PlayStation Plus">
-        <ui-icon name="plus" />
-      </span>
-      <button
-        class="ps4-info-icon"
-        aria-label="Novidades"
-        (click)="showPanel('settings')"
-        title="Novidades"
-      >
-        <ui-icon name="info" />
-      </button>
-    </div>
 
     <nav class="ps4-function-items" aria-label="Funções do PS4">
       <button
         aria-label="Mídia"
         [class.active]="store.tab() === 'media'"
-        (click)="store.setTab('media')"
+        (click)="toggleMediaTab()"
         title="Biblioteca de Mídia"
       >
         <ui-icon name="folder" />
-      </button>
-
-      <button
-        aria-label="Pesquisar aplicativos"
-        (click)="showPanel('search')"
-        title="Pesquisar aplicativos"
-      >
-        <ui-icon name="search" />
       </button>
 
       <a
@@ -84,20 +63,32 @@
         aria-label="Perfil do usuário"
         title="Perfil do Usuário"
       >
+        <span class="ps4-online-dot" aria-hidden="true"></span>
         <span class="ps4-user-face">
           <span class="face-eye left"></span>
           <span class="face-eye right"></span>
           <span class="face-mouth"></span>
         </span>
-        <span class="user-text">User</span>
+        <span class="user-text">Gabriel Costa</span>
       </a>
 
       <button
+        class="ps4-trophy-stat"
         aria-label="Troféus"
         (click)="navigateTo('/technologies')"
-        title="Troféus"
+        title="Minhas tecnologias"
       >
         <ui-icon name="trophy" />
+        <span class="ps4-trophy-star" aria-hidden="true">★</span>
+        <span class="ps4-trophy-num">16</span>
+      </button>
+
+      <button
+        aria-label="Pesquisar aplicativos"
+        (click)="showPanel('search')"
+        title="Pesquisar aplicativos"
+      >
+        <ui-icon name="search" />
       </button>
 
       <button
@@ -156,13 +147,13 @@
           </button>
 
           @if (store.selected().id === app.id) {
-            <!-- Botão Iniciar / Start fixado na base do card ativo -->
+            <!-- Botão Iniciar fixado na base do card ativo (idêntico ao PS4) -->
             <button
               class="tile-start-bar"
               (click)="open()"
               [attr.aria-label]="app.isProject ? 'Explorar projeto' : 'Abrir aplicativo'"
             >
-              <span>{{ app.isProject ? 'Start' : 'Abrir' }}</span>
+              <span>Iniciar</span>
             </button>
 
             <!-- Título do item ativo posicionado à direita do card selecionado -->
@@ -174,7 +165,7 @@
       }
     </div>
 
-    <!-- Banner de descrição inferior (Exatamente igual ao do PS4 na referência: ícone de globo + texto) -->
+    <!-- Banner de descrição inferior -->
     <div class="ps4-info-banner home-spotlight" [attr.data-selected]="store.selected().id">
       <div class="banner-icon">
         <ui-icon name="globe" />
@@ -183,33 +174,11 @@
         <p>{{ store.selected().description }}</p>
       </div>
     </div>
+
+    </section>
   </section>
 
-  <!-- Rodapé do PS4 (Limpo, sem símbolos de O ou X) -->
-  <footer class="ps4-footer">
-    <div class="ps4-prompts">
-      <span class="prompt-text">
-        <strong>Enter</strong> Iniciar
-      </span>
-      <span class="prompt-divider">·</span>
-      <span class="prompt-text">
-        <strong>Esc</strong> Voltar
-      </span>
-      <span class="prompt-divider hide-mobile">·</span>
-      <span class="prompt-text hide-mobile">
-        <strong>Setas</strong> Navegar
-      </span>
-    </div>
 
-    <div class="ps4-user-footer">
-      <span class="ps4-user-face-mini">
-        <span class="face-eye left"></span>
-        <span class="face-eye right"></span>
-        <span class="face-mouth"></span>
-      </span>
-      <span>User</span>
-    </div>
-  </footer>
 
   <!-- Painel do Sistema (Pesquisa / Configurações) -->
   @if (panel()) {

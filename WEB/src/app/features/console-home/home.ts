@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ConsoleStore } from '../../core/state/console.store';
-import { mediaApps, projectApps, projects } from '../../core/constants/content';
+import { contacts, mediaApps, projectApps, projects } from '../../core/constants/content';
 import { SoundService } from '../../core/services/sound.service';
 import { Icon } from '../../shared/icon';
 
@@ -41,6 +41,9 @@ export class Home {
   readonly overviewTab = signal<'overview' | 'tech'>('overview');
   readonly activeFuncLabel = signal('');
   readonly allApps = [...projectApps, ...mediaApps];
+  readonly gmailUrl = contacts.find(c => c.label === 'Gmail')?.url ?? 'mailto:gabrieldomiciano.pro@gmail.com';
+  readonly linkedinUrl = contacts.find(c => c.label === 'LinkedIn')?.url ?? 'https://www.linkedin.com/in/gabriel-costa-domiciano-a18a2a325';
+  readonly resumeUrl = '/curriculo.pdf';
 
   readonly selectedProject = computed(() =>
     projects.find(p => p.id === this.store.selected().id) ?? null
@@ -64,14 +67,22 @@ export class Home {
   private focusTimer: ReturnType<typeof setTimeout> | undefined;
   private scrollFrame = 0;
   private generation = 0;
+  private lastWheelAt = 0;
   private pendingBackground: BackgroundLayer | null = null;
   private readonly tilePositions = new Map<HTMLElement, number>();
   private readonly tileAnimations = new Map<HTMLElement, Animation>();
-  private readonly selectionDuration = 340;
-  private readonly backgroundDuration = 420;
+  private readonly preloadedImages = new Map<string, HTMLImageElement>();
+  private readonly selectionDuration = 420;
+  private readonly backgroundDuration = 520;
 
   constructor() {
     this.store.focusArea.set('content');
+
+    const pendingPanel = this.store.requestedPanel();
+    if (pendingPanel) {
+      this.store.requestedPanel.set(null);
+      queueMicrotask(() => this.showPanel(pendingPanel));
+    }
 
     const tick = () =>
       this.clock.set(
@@ -79,6 +90,18 @@ export class Home {
       );
     tick();
     const timer = setInterval(tick, 30000);
+
+    // Pré-decodifica em segundo plano os fundos dos projetos para evitar travamento ao alternar entre eles
+    for (const app of projectApps) {
+      const bgUrl = app.backgroundImage?.trim();
+      if (bgUrl && !this.preloadedImages.has(bgUrl)) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = bgUrl;
+        void img.decode().catch(() => undefined);
+        this.preloadedImages.set(bgUrl, img);
+      }
+    }
 
     inject(DestroyRef).onDestroy(() => {
       clearInterval(timer);
@@ -130,7 +153,15 @@ export class Home {
         return;
       }
 
-      const loader = new Image();
+      const cached = this.preloadedImages.get(url);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        this.transitionBackground({ url, position });
+        return;
+      }
+
+      const loader = cached ?? new Image();
+      loader.decoding = 'async';
+      this.preloadedImages.set(url, loader);
       loader.onload = () =>
         void loader
           .decode()
@@ -145,7 +176,7 @@ export class Home {
           this.transitionBackground(null);
         }
       };
-      loader.src = url;
+      if (!loader.src) loader.src = url;
     });
 
     effect(() => this.searchInput()?.nativeElement.focus());
@@ -186,6 +217,39 @@ export class Home {
     this.setFocusArea(next);
   }
 
+  openHubDrawer() {
+    if (this.store.focusArea() === 'overview') return;
+    this.setFocusArea('overview');
+    setTimeout(() =>
+      document.querySelector<HTMLElement>('.ps4-hub-card .hub-action-btn')?.focus({ preventScroll: true })
+    );
+  }
+
+  closeHubDrawer(event?: Event) {
+    event?.stopPropagation();
+    if (this.store.focusArea() !== 'overview') return;
+    this.sound.playBack();
+    this.store.focusArea.set('content');
+    const homeEl = document.querySelector<HTMLElement>('.console-home');
+    if (homeEl) homeEl.scrollTop = 0;
+    this.focusSelected();
+  }
+
+  @HostListener('window:wheel', ['$event'])
+  onWheel(event: WheelEvent) {
+    if (this.panel()) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || Math.abs(event.deltaY) < 4) return;
+    const now = performance.now();
+    if (now - this.lastWheelAt < 260) return;
+    if (event.deltaY > 0 && this.store.focusArea() !== 'overview') {
+      this.lastWheelAt = now;
+      this.openHubDrawer();
+    } else if (event.deltaY < 0 && this.store.focusArea() === 'overview') {
+      this.lastWheelAt = now;
+      this.closeHubDrawer();
+    }
+  }
+
   private captureTilePositions() {
     const rail = this.strip()?.nativeElement;
     if (!rail) return;
@@ -212,8 +276,8 @@ export class Home {
     for (const { tile, delta } of movements) {
       if (!tile.isConnected || Math.abs(delta) < 0.5) continue;
       const animation = tile.animate(
-        [{ transform: `translateX(${delta}px)` }, { transform: 'translateX(0)' }],
-        { duration: this.selectionDuration, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+        [{ transform: `translate3d(${delta}px, 0, 0)` }, { transform: 'translate3d(0, 0, 0)' }],
+        { duration: this.selectionDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
       );
       this.tileAnimations.set(tile, animation);
       void animation.finished
@@ -280,6 +344,11 @@ export class Home {
     void this.router.navigateByUrl(route);
   }
 
+  toggleMediaTab() {
+    this.sound.playMove();
+    this.store.setTab(this.store.tab() === 'media' ? 'games' : 'media');
+  }
+
   imageFallback(event: Event) {
     const image = event.target as HTMLImageElement;
     if (!image.src.endsWith('/fallback.svg')) image.src = '/images/projects/fallback.svg';
@@ -341,6 +410,16 @@ export class Home {
         const next = funcBtns[(idx + delta + funcBtns.length) % funcBtns.length];
         next?.focus();
         this.sound.playMove();
+      } else if (this.store.focusArea() === 'overview') {
+        const hubBtns = Array.from(
+          document.querySelectorAll<HTMLElement>('.ps4-hub-card .hub-action-btn')
+        );
+        if (!hubBtns.length) return;
+        const active = document.activeElement as HTMLElement | null;
+        const idx = Math.max(0, hubBtns.indexOf(active!));
+        const nextIdx = (idx + 2) % hubBtns.length;
+        hubBtns[nextIdx]?.focus();
+        this.sound.playMove();
       } else {
         this.store.focusArea.set('content');
         this.captureTilePositions();
@@ -352,8 +431,18 @@ export class Home {
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       if (this.store.focusArea() === 'overview') {
-        this.setFocusArea('content');
-        this.focusSelected();
+        const hubBtns = Array.from(
+          document.querySelectorAll<HTMLElement>('.ps4-hub-card .hub-action-btn')
+        );
+        const active = document.activeElement as HTMLElement | null;
+        const idx = hubBtns.indexOf(active!);
+        if (idx === 1 || idx === 3) {
+          hubBtns[idx - 1]?.focus();
+          this.sound.playMove();
+        } else {
+          this.setFocusArea('content');
+          this.focusSelected();
+        }
       } else if (this.store.focusArea() === 'content') {
         this.setFocusArea('function');
         document
@@ -367,9 +456,17 @@ export class Home {
         this.focusSelected();
       } else if (this.store.focusArea() === 'content') {
         this.setFocusArea('overview');
-        setTimeout(() =>
-          document.querySelector<HTMLElement>('.ps4-overview .overview-primary-btn')?.focus()
+        document.querySelector<HTMLElement>('.ps4-hub-card .hub-action-btn')?.focus({ preventScroll: true });
+      } else if (this.store.focusArea() === 'overview') {
+        const hubBtns = Array.from(
+          document.querySelectorAll<HTMLElement>('.ps4-hub-card .hub-action-btn')
         );
+        const active = document.activeElement as HTMLElement | null;
+        const idx = hubBtns.indexOf(active!);
+        if (idx === 0 || idx === 2) {
+          hubBtns[idx + 1]?.focus();
+          this.sound.playMove();
+        }
       }
     } else if (
       event.key === 'Enter' &&
