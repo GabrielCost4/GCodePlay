@@ -571,4 +571,488 @@
 /* =========================================
    5.5 Card Grande Inferior: Contato & Currículo (Peek na Home -> Sobe com ↓)
    ========================================= */
+.ps4-hub-wrap {
+  padding: 0 8.5%;
+  margin-top: clamp(56px, 11svh, 118px);
+  max-width: 1180px;
+  cursor: pointer;
+}
 
+.ps4-hub-wrap.focused {
+  cursor: default;
+}
+
+.ps4-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(22px, 3vw, 32px);
+  min-height: clamp(260px, 34svh, 320px);
+  border-radius:3px;
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.96) 0%, rgba(10, 12, 18, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 48px rgba(0, 0, 0, 0.58);
+  transition: border-color 200ms ease, box-shadow 220ms ease, background 200ms ease;
+}
+
+.ps4-hub-wrap:not(.focused):hover .ps4-hub-card {
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.ps4-hub-wrap.focused .ps4-hub-card {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 56px rgba(0, 0, 0, 0.72);
+}
+
+.hub-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hub-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hub-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex: none;
+}
+
+.hub-header-icon ui-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.hub-header-left h2 {
+  margin: 0 0 3px;
+  font-size: clamp(19px, 1.75vw, 23px);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hub-header-left p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #d1d5db;
+}
+
+.hub-peek-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f3f4f6;
+  padding: 6px 13px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+.hub-back-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #f3f4f6;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.hub-back-cue:hover,
+.hub-back-cue:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+}
+
+.hub-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+  flex: 1;
+}
+
+.hub-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hub-group-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.hub-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.hub-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hub-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  min-width: 0;
+  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.hub-action-btn.primary-hub {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.hub-action-btn:hover,
+.hub-action-btn:focus-visible,
+.hub-action-btn.primary-hub:hover,
+.hub-action-btn.primary-hub:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.hub-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.hub-btn-icon.brand-icon svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.hub-action-btn ui-icon {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+}
+
+.hub-action-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hub-action-copy strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.hub-action-copy span {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 960px) {
+  .ps4-status-ticker { display: none; }
+  .hub-card-body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hub-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ps4-hub-wrap {
+    padding: 0 6%;
+  }
+  .hub-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   6. Rodapé do PS4 (Limpo, sem símbolos O/X)
+   ========================================= */
+.ps4-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4.5%;
+  font-size: 13px;
+  color: #d6e8ff;
+  background: linear-gradient(0deg, rgba(0, 12, 36, 0.75), transparent);
+}
+
+.ps4-prompts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prompt-text strong {
+  font-weight: 500;
+  color: #ffffff;
+  margin-right: 4px;
+}
+
+.prompt-divider {
+  opacity: 0.45;
+  font-size: 16px;
+}
+
+.ps4-user-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps4-user-face-mini {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  border: 1.5px solid #ffffff;
+  display: inline-block;
+}
+
+.ps4-user-face-mini .face-eye {
+  position: absolute;
+  top: 4px;
+  width: 2px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.ps4-user-face-mini .face-eye.left { left: 3px; }
+.ps4-user-face-mini .face-eye.right { right: 3px; }
+
+.ps4-user-face-mini .face-mouth {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  width: 8px;
+  height: 3px;
+  border-bottom: 1.5px solid #ffffff;
+  border-radius: 0 0 4px 4px;
+}
+
+/* =========================================
+   7. Painel do Sistema (Configurações / Busca)
+   ========================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 8, 26, 0.65);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.system-panel {
+  width: min(440px, 100%);
+  padding: 68px 32px 32px;
+  overflow: auto;
+  background: linear-gradient(180deg, #07265a 0%, #031438 100%);
+  border-left: 1px solid rgba(145, 206, 255, 0.3);
+  position: relative;
+  color: #ffffff;
+}
+
+.system-panel h2 {
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.panel-close {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  font-size: 28px;
+  padding: 6px 10px;
+  color: #ffffff;
+}
+
+.system-panel input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(155, 210, 255, 0.4);
+  padding: 13px;
+  color: #ffffff;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(155, 210, 255, 0.16);
+  transition: background 150ms ease;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: rgba(50, 130, 240, 0.22);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(155, 210, 255, 0.14);
+}
+
+.setting-row strong {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.setting-row p {
+  margin: 0;
+  font-size: 12px;
+  color: #bdd6f2;
+}
+
+.ps4-toggle-btn {
+  padding: 7px 15px;
+  border: 1px solid rgba(180, 224, 255, 0.65);
+  background: rgba(30, 100, 205, 0.35);
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.ps4-toggle-btn:hover { background: rgba(40, 120, 235, 0.6); }
+
+.setting-value {
+  font-size: 12px;
+  color: #9eccff;
+  text-align: right;
+}
+
+.ps4-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  border: 1px solid #ffffff;
+  background: rgba(30, 105, 215, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.ps4-action-link ui-icon { width: 18px; height: 18px; }
+
+/* =========================================
+   8. Responsividade
+   ========================================= */
+@media (max-width: 640px) {
+  .console-home {
+    --tile-size: 86px;
+    min-height: 620px;
+  }
+
+  .ps4-function-bar {
+    padding: 12px 5%;
+  }
+
+  .ps4-status-left { gap: 14px; }
+  .ps4-function-items { gap: 12px; }
+  .user-text { display: none; }
+  .ps4-clock-area {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.ps4-clock-area time { font-size: 16px; }
+
+  .ps4-content-area {
+    margin-top: 26px;
+  }
+
+  .app-strip {
+    padding: 10px 6% 160px 6%;
+    min-height: 280px;
+  }
+
+  .ps4-active-title {
+    left: 0;
+    top: calc(var(--selected-size) + 48px);
+  }
+
+  .ps4-info-banner {
+    padding: 0 6%;
+    margin-top: 14px;
+  }
+
+  .banner-icon { display: none; }
+
+  .hide-mobile,
+  .ps4-user-footer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

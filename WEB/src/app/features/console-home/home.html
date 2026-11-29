@@ -175,6 +175,110 @@
       </div>
     </div>
 
+    <!-- Card grande inferior: aparece apenas o topo na Home e sobe ao pressionar ↓ ou rolar -->
+    <section
+      class="ps4-hub-wrap"
+      aria-label="Contato e Currículo"
+      [class.focused]="store.focusArea() === 'overview'"
+      (click)="openHubDrawer()"
+    >
+      <div class="ps4-hub-card">
+        <header class="hub-card-header">
+          <div class="hub-header-left">
+            <span class="hub-header-icon" aria-hidden="true">
+              <ui-icon name="contactMail" />
+            </span>
+            <div>
+              <h2>Contato &amp; Currículo</h2>
+              <p>Canais diretos para conversa e acesso ao currículo em PDF.</p>
+            </div>
+          </div>
+        </header>
+
+        <div class="hub-card-body">
+          <div class="hub-group">
+            <span class="hub-group-label">Contato</span>
+            <div class="hub-actions">
+              <a
+                class="hub-action-btn"
+                [href]="gmailUrl"
+                (focus)="store.focusArea.set('overview')"
+              >
+                <span class="hub-btn-icon brand-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="26" height="26">
+                    <path fill="#4caf50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"/>
+                    <path fill="#1e88e5" d="M3,16.2l3.614,1.71L13,23.7V40H6c-1.657,0-3-1.343-3-3V16.2z"/>
+                    <polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/>
+                    <path fill="#c62828" d="M3,12.298V16.2l10,7.5V11.2L9.876,8.859C9.132,8.301,8.228,8,7.298,8h0C4.924,8,3,9.924,3,12.298z"/>
+                    <path fill="#fbc02d" d="M45,12.298V16.2l-10,7.5V11.2l3.124-2.341C38.868,8.301,39.772,8,40.702,8h0C43.076,8,45,9.924,45,12.298z"/>
+                  </svg>
+                </span>
+                <div class="hub-action-copy">
+                  <strong>Gmail</strong>
+                  <span>gabrieldomiciano.pro&#64;gmail.com</span>
+                </div>
+              </a>
+
+              <a
+                class="hub-action-btn"
+                [href]="linkedinUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                (focus)="store.focusArea.set('overview')"
+              >
+                <span class="hub-btn-icon brand-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" width="26" height="26">
+                    <path fill="#0a66c2" d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z"/>
+                    <path fill="#ffffff" d="M12 19H17V36H12zM14.485 17h-.028C12.965 17 12 15.888 12 14.499 12 13.08 12.995 12 14.514 12c1.521 0 2.458 1.08 2.486 2.499C17 15.887 16.035 17 14.485 17zM36 36h-5v-9.099c0-2.198-1.225-3.698-3.192-3.698-1.501 0-2.313 1.012-2.707 1.99C24.957 25.543 25 26.511 25 27v9h-5V19h5v2.616C25.721 20.5 26.85 19 29.738 19c3.578 0 6.261 2.25 6.261 7.274L36 36 36 36z"/>
+                  </svg>
+                </span>
+                <div class="hub-action-copy">
+                  <strong>LinkedIn</strong>
+                  <span>Perfil profissional e trajetória</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <span class="hub-divider" aria-hidden="true"></span>
+
+          <div class="hub-group">
+            <span class="hub-group-label">Currículo</span>
+            <div class="hub-actions">
+              <a
+                class="hub-action-btn"
+                [href]="resumeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                (focus)="store.focusArea.set('overview')"
+              >
+                <span class="hub-btn-icon" aria-hidden="true">
+                  <ui-icon name="eye" />
+                </span>
+                <div class="hub-action-copy">
+                  <strong>Visualizar currículo</strong>
+                  <span>Abrir PDF no navegador</span>
+                </div>
+              </a>
+
+              <a
+                class="hub-action-btn primary-hub"
+                [href]="resumeUrl"
+                download="Gabriel_Costa.pdf"
+                (focus)="store.focusArea.set('overview')"
+              >
+                <span class="hub-btn-icon" aria-hidden="true">
+                  <ui-icon name="download" />
+                </span>
+                <div class="hub-action-copy">
+                  <strong>Baixar currículo</strong>
+                  <span>Download direto em PDF</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </section>
 

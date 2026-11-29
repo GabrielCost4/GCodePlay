@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ConsoleStore } from '../../core/state/console.store';
-import { contacts, mediaApps, projectApps, projects } from '../../core/constants/content';
+import { contacts, mediaApps, projectApps, projects, resumePdfUrl } from '../../core/constants/content';
 import { SoundService } from '../../core/services/sound.service';
 import { Icon } from '../../shared/icon';
 
@@ -43,7 +43,7 @@ export class Home {
   readonly allApps = [...projectApps, ...mediaApps];
   readonly gmailUrl = contacts.find(c => c.label === 'Gmail')?.url ?? 'mailto:gabrieldomiciano.pro@gmail.com';
   readonly linkedinUrl = contacts.find(c => c.label === 'LinkedIn')?.url ?? 'https://www.linkedin.com/in/gabriel-costa-domiciano-a18a2a325';
-  readonly resumeUrl = '/curriculo.pdf';
+  readonly resumeUrl = resumePdfUrl;
 
   readonly selectedProject = computed(() =>
     projects.find(p => p.id === this.store.selected().id) ?? null

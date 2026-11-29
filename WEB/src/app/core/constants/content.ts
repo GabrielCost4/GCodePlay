@@ -170,7 +170,22 @@ export const education: Education[] = [
     ],
   },
 ];
-export const contacts: ContactLink[] = [];
+export const contacts: ContactLink[] = [
+  {
+    label: 'Gmail',
+    icon: 'contactMail',
+    url: 'mailto:gabrieldomiciano.pro@gmail.com',
+    enabled: true,
+  },
+  {
+    label: 'LinkedIn',
+    icon: 'linkedin',
+    url: 'https://www.linkedin.com/in/gabriel-costa-domiciano-a18a2a325',
+    enabled: true,
+  },
+];
+
+export const resumePdfUrl = '/curriculo.pdf';
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 
@@ -355,26 +370,6 @@ export const mediaApps: ConsoleApp[] = [
     route: '/education',
     iconName: 'graduation',
     theme: 'education',
-    backgroundImage: '',
-  },
-  {
-    id: 'contact',
-    title: 'Contato',
-    eyebrow: 'VAMOS CONVERSAR',
-    description: 'Canais para mensagem, redes sociais e novas conexões.',
-    route: '/contact',
-    iconName: 'contactMail',
-    theme: 'contact',
-    backgroundImage: '',
-  },
-  {
-    id: 'resume',
-    title: 'Currículo',
-    eyebrow: 'CURRÍCULO EM PDF',
-    description: 'Download e visualização do currículo profissional.',
-    route: '/resume',
-    iconName: 'fileDocument',
-    theme: 'resume',
     backgroundImage: '',
   },
 ];
