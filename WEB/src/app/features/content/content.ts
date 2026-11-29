@@ -789,6 +789,165 @@ import { ConsoleStore } from '../../core/state/console.store';
             }
           </div>
         </section>
+      } @else if (page === 'education') {
+        <header class="tech-function-bar">
+          <div class="tech-status-left">
+            <span class="tech-plus-icon" title="Plus">
+              <ui-icon name="plus" />
+            </span>
+            <button
+              type="button"
+              class="tech-info-icon"
+              aria-label="Voltar à Home"
+              (click)="back()"
+              title="Voltar à Home"
+            >
+              <ui-icon name="info" />
+            </button>
+          </div>
+
+          <nav class="tech-function-items" aria-label="Navegação principal">
+            <button
+              type="button"
+              aria-label="Mídia"
+              (click)="goToHomeTab('media')"
+              title="Biblioteca de Mídia"
+            >
+              <ui-icon name="folder" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Pesquisar aplicativos"
+              (click)="openHomePanel('search')"
+              title="Pesquisar aplicativos"
+            >
+              <ui-icon name="search" />
+            </button>
+
+            <a
+              routerLink="/about"
+              class="tech-user-btn"
+              aria-label="Perfil do usuário"
+              title="Perfil do Usuário"
+            >
+              <span class="tech-user-face">
+                <span class="face-eye left"></span>
+                <span class="face-eye right"></span>
+                <span class="face-mouth"></span>
+              </span>
+              <span class="user-text">User</span>
+            </a>
+
+            <a
+              routerLink="/technologies"
+              aria-label="Minhas tecnologias"
+              title="Minhas tecnologias"
+            >
+              <ui-icon name="trophy" />
+            </a>
+
+            <button
+              type="button"
+              aria-label="Configurações"
+              (click)="openHomePanel('settings')"
+              title="Configurações"
+            >
+              <ui-icon name="settings" />
+            </button>
+          </nav>
+
+          <div class="tech-clock-area">
+            <time>{{ clock() }}</time>
+          </div>
+        </header>
+
+        <section class="exp-stage edu-stage" aria-labelledby="edu-page-title">
+          <div class="edu-page-head">
+            <span class="edu-head-icon-box" aria-hidden="true">
+              <ui-icon name="graduation" />
+            </span>
+            <span class="exp-head-bar" aria-hidden="true"></span>
+            <div>
+              <h1 id="edu-page-title">Formação</h1>
+              <p class="exp-subtitle">Base acadêmica e formação técnica em engenharia e desenvolvimento de software.</p>
+            </div>
+          </div>
+
+          <div class="edu-timeline">
+            @for (item of education; track item.institution; let i = $index; let last = $last) {
+              <article class="edu-row" [class.last]="last" [style.--edu-step]="education.length - 1 - i">
+                <div class="edu-axis-col" aria-hidden="true">
+                  <span class="edu-axis-dot"></span>
+                  <span class="edu-axis-line"></span>
+                </div>
+
+                <div class="edu-entry-col">
+                  <header class="edu-entry-head">
+                    <div class="edu-entry-brand">
+                      @if (item.logo) {
+                        <img class="edu-logo-img" [src]="item.logo" [alt]="'Logo ' + item.institution" width="52" height="52">
+                      } @else {
+                        <span class="edu-badge-logo" [style.background]="item.logoColor || '#1d4ed8'">{{ item.monogram }}</span>
+                      }
+                      <span class="edu-brand-sep" aria-hidden="true"></span>
+                      <div>
+                        <h2>{{ item.course }}</h2>
+                        <p class="edu-institution">{{ item.institution }}</p>
+                      </div>
+                    </div>
+
+                    <div class="edu-head-meta">
+                      <span class="edu-date-pill">
+                        <ui-icon name="calendar" />
+                        <span>{{ item.period }}</span>
+                      </span>
+                      @if (item.current) {
+                        <span class="exp-live edu-status-pill">
+                          <ui-icon name="clock" />
+                          <span>Em andamento</span>
+                        </span>
+                      } @else {
+                        <span class="edu-done-pill edu-status-pill">
+                          <ui-icon name="checkCircle" />
+                          <span>Concluído</span>
+                        </span>
+                      }
+                    </div>
+                  </header>
+
+                  <p class="edu-summary">{{ item.summary }}</p>
+
+                  <div class="edu-details-split">
+                    <div class="edu-details-col">
+                      <h3 class="exp-section-title">
+                        <ui-icon name="bookOpen" />
+                        <span>Foco da formação</span>
+                      </h3>
+                      <ul class="edu-bullets">
+                        @for (point of item.highlights; track point) {
+                          <li>{{ point }}</li>
+                        }
+                      </ul>
+                    </div>
+
+                    <div class="edu-details-col edu-skills-col">
+                      <h3 class="exp-section-title">
+                        <ui-icon name="code" />
+                        <span>Competências</span>
+                      </h3>
+                      <div class="exp-stack">
+                        @for (skill of item.skills; track skill) {
+                          <span>{{ skill }}</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
       } @else {
         <!-- Demais telas internas do sistema -->
         <header class="content-header">

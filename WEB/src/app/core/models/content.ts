@@ -42,6 +42,20 @@ export interface Experience {
   results?: string;
 }
 
+export interface Education {
+  institution: string;
+  course: string;
+  period: string;
+  current?: boolean;
+  logo?: string;
+  monogram: string;
+  logoColor?: string;
+  summary: string;
+  highlights: string[];
+  skillsTitle?: string;
+  skills: string[];
+}
+
 export type TechnologyContact = 'Trabalho' | 'Projetos' | 'Ambos';
 
 export interface Technology {

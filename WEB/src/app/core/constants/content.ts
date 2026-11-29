@@ -1,4 +1,4 @@
-import { ConsoleApp, ContactLink, Experience, PortfolioProject, Profile, Technology } from '../models/content';
+import { ConsoleApp, ContactLink, Education, Experience, PortfolioProject, Profile, Technology } from '../models/content';
 
 export const profile: Profile = {
   name: '[Seu nome]',
@@ -103,7 +103,54 @@ export const experience: Experience[] = [
     ],
   },
 ];
-export const education: { institution: string; course: string; period: string }[] = [];
+export const education: Education[] = [
+  {
+    institution: 'UniCesumar',
+    course: 'Bacharelado em Engenharia de Software',
+    period: 'jan. 2026 – dez. 2030',
+    current: true,
+    logo: '/images/education/unicesumar-logo.jpg',
+    monogram: 'UC',
+    logoColor: '#0284c7',
+    summary: 'Graduação voltada aos fundamentos do desenvolvimento de software e criação de soluções eficientes, organizadas e alinhadas ao negócio.',
+    highlights: [
+      'Lógica de programação e boas práticas de codificação',
+      'Levantamento de requisitos e modelagem de sistemas',
+      'Versionamento e fundamentos de arquitetura de software',
+    ],
+    skills: [
+      'Protocolos de Rede (TCP/IP)',
+      'Raciocínio Algorítmico',
+      'Levantamento de Requisitos',
+      'Ciclo de Vida de Software',
+      'Modelagem de Sistemas',
+    ],
+  },
+  {
+    institution: 'Senai São Paulo',
+    course: 'Análise e Desenvolvimento de Sistemas (ADS)',
+    period: 'fev. 2024 – dez. 2025',
+    current: false,
+    logo: '/images/education/senai-logo.jpg',
+    monogram: 'SENAI',
+    logoColor: '#dc2626',
+    summary: 'Formação voltada à programação e ao desenvolvimento prático de aplicações web e mobile.',
+    highlights: [
+      'Front-end: HTML5, CSS3, JavaScript, Bootstrap e React Native na construção de interfaces web e mobile',
+      'Back-end: C#, ASP.NET MVC, APIs REST e SQL Server na organização de camadas, integração e persistência de dados',
+    ],
+    skills: [
+      'C#',
+      'ASP.NET MVC',
+      'APIs REST',
+      'SQL',
+      'JavaScript',
+      'React Native',
+      'HTML5 & CSS3',
+      'Bootstrap',
+    ],
+  },
+];
 export const contacts: ContactLink[] = [];
 
 const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
