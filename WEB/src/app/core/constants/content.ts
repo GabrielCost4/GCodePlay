@@ -79,14 +79,145 @@ export const experience: Experience[] = [];
 export const education: { institution: string; course: string; period: string }[] = [];
 export const contacts: ContactLink[] = [];
 
-export const technologies: Technology[] = Object.entries({
-  Frontend: ['Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS / SCSS'],
-  Backend: ['C#', '.NET', 'ASP.NET Core', 'Entity Framework Core'],
-  'Banco de dados': ['PostgreSQL', 'SQL Server', 'Oracle'],
-  'DevOps e ferramentas': ['Docker', 'Git', 'GitHub', 'CI/CD'],
-}).flatMap(([category, names]) =>
-  names.map(name => ({ name, category, icon: name.slice(0, 2) }))
-);
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
+export const technologies: Technology[] = [
+  // Backend & IA
+  {
+    name: 'Python',
+    icon: 'Py',
+    iconUrl: `${DEVICON}/python/python-original.svg`,
+    category: 'Backend & IA',
+    filterCategories: ['Backend & IA', 'Backend'],
+    usage: 'Desenvolvimento de APIs REST com FastAPI e evolução de agentes de IA com modelos generativos e multimodais.',
+    contact: 'Ambos',
+  },
+  // Backend
+  {
+    name: 'C#',
+    icon: 'C#',
+    iconUrl: `${DEVICON}/csharp/csharp-original.svg`,
+    category: 'Backend',
+    usage: 'Desenvolvimento de regras de negócio, APIs REST e serviços backend orientados a objetos.',
+    contact: 'Ambos',
+  },
+  {
+    name: '.NET',
+    icon: '.N',
+    iconUrl: '/images/technologies/dotnet.png',
+    category: 'Backend',
+    usage: 'Plataforma principal para desenvolvimento e execução de sistemas backend escaláveis.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'ASP.NET Core',
+    icon: 'AS',
+    iconUrl: '/images/technologies/dotnetcore.png',
+    category: 'Backend',
+    usage: 'Criação de APIs Web, autenticação JWT, middlewares e backend em Clean Architecture.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'Entity Framework Core',
+    icon: 'EF',
+    iconUrl: `${DEVICON}/entityframeworkcore/entityframeworkcore-original.svg`,
+    category: 'Backend',
+    usage: 'Mapeamento objeto-relacional (ORM), consultas LINQ e controle de migrations.',
+    contact: 'Ambos',
+  },
+  // DevOps e ferramentas
+  {
+    name: 'Docker',
+    icon: 'DK',
+    iconUrl: `${DEVICON}/docker/docker-original.svg`,
+    category: 'DevOps e ferramentas',
+    usage: 'Criação de imagens Docker, controle de containers e padronização de ambientes de desenvolvimento e produção.',
+    contact: 'Projetos',
+  },
+  {
+    name: 'Git',
+    icon: 'GT',
+    iconUrl: `${DEVICON}/git/git-original.svg`,
+    category: 'DevOps e ferramentas',
+    usage: 'Controle de versão, gerenciamento de branches e histórico organizado de entregas.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'GitHub',
+    icon: 'GH',
+    iconUrl: `${DEVICON}/github/github-original.svg`,
+    category: 'DevOps e ferramentas',
+    usage: 'Hospedagem de repositórios, code review, issues e colaboração em projetos.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'CI/CD',
+    icon: 'CI',
+    iconUrl: `${DEVICON}/githubactions/githubactions-original.svg`,
+    category: 'DevOps e ferramentas',
+    usage: 'Automação de builds, testes automatizados e deploy contínuo via pipelines.',
+    contact: 'Projetos',
+  },
+  // Arquitetura
+  {
+    name: 'CQRS',
+    icon: 'CQ',
+    iconUrl: '/images/technologies/cqrs.png',
+    category: 'Arquitetura',
+    usage: 'Separação entre comandos de escrita e consultas de leitura para código mais limpo, escalável e organizado.',
+    contact: 'Trabalho',
+  },
+  {
+    name: 'Clean Architecture',
+    icon: 'CA',
+    iconUrl: '/images/technologies/clean-architecture.png',
+    category: 'Arquitetura',
+    usage: 'Estruturação de sistemas em camadas desacopladas (Domain, Application, Infrastructure e API) com alta testabilidade.',
+    contact: 'Ambos',
+  },
+  // Banco de dados
+  {
+    name: 'PostgreSQL',
+    icon: 'PG',
+    iconUrl: `${DEVICON}/postgresql/postgresql-original.svg`,
+    category: 'Banco de dados',
+    usage: 'Modelagem relacional, persistência de dados e consultas otimizadas em aplicações web.',
+    contact: 'Projetos',
+  },
+  {
+    name: 'SQL Server',
+    icon: 'SQ',
+    iconUrl: `${DEVICON}/microsoftsqlserver/microsoftsqlserver-original.svg`,
+    category: 'Banco de dados',
+    usage: 'Consultas SQL, procedures, modelagem e manutenção de bases de dados corporativas.',
+    contact: 'Trabalho',
+  },
+  // Frontend
+  {
+    name: 'Angular',
+    icon: 'Ng',
+    iconUrl: `${DEVICON}/angularjs/angularjs-original.svg`,
+    category: 'Frontend',
+    usage: 'Construção de aplicações web SPA modulares, reativas e responsivas com componentes standalone.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'TypeScript',
+    icon: 'TS',
+    iconUrl: `${DEVICON}/typescript/typescript-original.svg`,
+    category: 'Frontend',
+    usage: 'Aliado do Angular na criação de código frontend robusto, tipado e com alta previsibilidade de erros.',
+    contact: 'Ambos',
+  },
+  {
+    name: 'JavaScript',
+    icon: 'JS',
+    iconUrl: `${DEVICON}/javascript/javascript-original.svg`,
+    category: 'Frontend',
+    usage: 'Lógica de interface, interatividade no navegador e scripts de automação.',
+    contact: 'Ambos',
+  },
+];
 
 /**
  * Aplicativos do sistema com ícones vetoriais independentes (SVG limpo, padrão console PS4).

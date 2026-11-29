@@ -39,10 +39,16 @@ export interface Experience {
   results?: string;
 }
 
+export type TechnologyContact = 'Trabalho' | 'Projetos' | 'Ambos';
+
 export interface Technology {
   name: string;
   icon: string;
+  iconUrl?: string;
   category: string;
+  filterCategories?: string[];
+  usage: string;
+  contact: TechnologyContact;
   description?: string;
 }
 

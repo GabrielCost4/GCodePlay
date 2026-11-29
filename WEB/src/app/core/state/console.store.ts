@@ -22,6 +22,7 @@ export class ConsoleStore {
   readonly entering = signal(false);
   readonly visitor = signal('Visitante');
   readonly unlockedProjects = signal<string[]>([]);
+  readonly requestedPanel = signal<'search' | 'settings' | null>(null);
 
   isProjectUnlocked(id: string): boolean {
     return this.unlockedProjects().includes(id);

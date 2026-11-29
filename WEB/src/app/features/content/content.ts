@@ -1,4 +1,4 @@
-import { Component, DestroyRef, HostListener, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, HostListener, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import {
@@ -11,6 +11,7 @@ import {
   safeUrl,
   technologies,
 } from '../../core/constants/content';
+import { Technology, TechnologyContact } from '../../core/models/content';
 import { Icon } from '../../shared/icon';
 import { NavigationService } from '../../core/services/navigation.service';
 import { SoundService } from '../../core/services/sound.service';
@@ -19,11 +20,13 @@ import { ConsoleStore } from '../../core/state/console.store';
 @Component({
   standalone: true,
   imports: [RouterLink, Icon],
-  styleUrl: './project-access.scss',
+  styleUrls: ['./project-access.scss', './technologies.scss'],
   template: `
     <main
       class="content-screen"
       [class.project-access]="!!project"
+      [class.tech-screen]="page === 'technologies'"
+      [class.exp-screen]="page === 'experience' || page === 'education'"
       [style.--detail-image]="project?.backgroundImage ? 'url(' + project!.backgroundImage + ')' : 'none'"
       [style.--detail-position]="project?.backgroundPosition || 'center calc(top - 10px)'"
     >
@@ -42,7 +45,7 @@ import { ConsoleStore } from '../../core/state/console.store';
         }
 
         <!-- Tela de Projeto estilo PS4 Store / Detalhes -->
-        <section class="ps4-project-hero">
+        <section [class]="'ps4-project-hero project-' + project.id">
           <div
             class="hero-backdrop-art"
             aria-hidden="true"
@@ -141,7 +144,16 @@ import { ConsoleStore } from '../../core/state/console.store';
               <!-- Área principal de ação: Desbloquear -> Barra fluida 0-100% -> Acessar aplicação -->
               <div class="access-action" aria-label="Acesso ao projeto">
                 <div class="action-buttons-row">
-                  @if (unlockState() === 'locked') {
+                  @if (!project.liveUrl || !safe(project.liveUrl)) {
+                    <button
+                      class="access-button unlocked-btn"
+                      disabled
+                      aria-describedby="access-unavailable"
+                    >
+                      <span>Acessar aplicação</span>
+                      <ui-icon name="arrow" />
+                    </button>
+                  } @else if (unlockState() === 'locked') {
                     <button
                       type="button"
                       class="access-button unlock-btn"
@@ -170,26 +182,15 @@ import { ConsoleStore } from '../../core/state/console.store';
                       </div>
                     </div>
                   } @else {
-                    @if (project.liveUrl && safe(project.liveUrl)) {
-                      <a
-                        class="access-button unlocked-btn"
-                        [href]="project.liveUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>Acessar aplicação</span>
-                        <ui-icon name="arrow" />
-                      </a>
-                    } @else {
-                      <button
-                        class="access-button unlocked-btn"
-                        disabled
-                        aria-describedby="access-unavailable"
-                      >
-                        <span>Acessar aplicação</span>
-                        <ui-icon name="arrow" />
-                      </button>
-                    }
+                    <a
+                      class="access-button unlocked-btn"
+                      [href]="project.liveUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Acessar aplicação</span>
+                      <ui-icon name="arrow" />
+                    </a>
                   }
 
                   @if (project.githubUrl && safe(project.githubUrl)) {
@@ -215,7 +216,7 @@ import { ConsoleStore } from '../../core/state/console.store';
                 </button>
               </div>
 
-              @if (unlockState() === 'unlocked' && (!project.liveUrl || !safe(project.liveUrl))) {
+              @if (!project.liveUrl || !safe(project.liveUrl)) {
                 <p id="access-unavailable" class="access-note">
                   Link de acesso ainda não disponibilizado.
                 </p>
@@ -304,7 +305,7 @@ import { ConsoleStore } from '../../core/state/console.store';
                       }
                     </ul>
                   } @else {
-                    Ainda não detalhadas.
+                    Ainda não especificadas.
                   }
                 </dd>
               </div>
@@ -329,6 +330,308 @@ import { ConsoleStore } from '../../core/state/console.store';
             </section>
           }
         </article>
+      } @else if (page === 'technologies') {
+        <!-- Linhas sutis cobre nos cantos superior direito e inferior esquerdo -->
+        <svg class="tech-bg-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M1120,-10 C1230,65 1330,145 1455,220" fill="none" stroke="rgba(224,132,70,0.28)" stroke-width="1"/>
+          <path d="M1220,-10 C1310,75 1380,155 1455,245" fill="none" stroke="rgba(224,132,70,0.18)" stroke-width="1"/>
+          <path d="M1325,-10 L1455,150" fill="none" stroke="rgba(224,132,70,0.22)" stroke-width="1"/>
+          <path d="M-15,675 C85,755 190,830 315,915" fill="none" stroke="rgba(224,132,70,0.24)" stroke-width="1"/>
+          <path d="M-15,720 C70,795 155,855 265,915" fill="none" stroke="rgba(224,132,70,0.16)" stroke-width="1"/>
+          <path d="M-15,775 L165,915" fill="none" stroke="rgba(224,132,70,0.22)" stroke-width="1"/>
+        </svg>
+
+        <!-- Barra superior igual à tela inicial com fundo preto -->
+        <header class="tech-function-bar">
+          <div class="tech-status-left">
+            <span class="tech-plus-icon" title="Plus">
+              <ui-icon name="plus" />
+            </span>
+            <button
+              type="button"
+              class="tech-info-icon"
+              aria-label="Voltar à Home"
+              (click)="back()"
+              title="Voltar à Home"
+            >
+              <ui-icon name="info" />
+            </button>
+          </div>
+
+          <nav class="tech-function-items" aria-label="Navegação principal">
+            <button
+              type="button"
+              aria-label="Mídia"
+              (click)="goToHomeTab('media')"
+              title="Biblioteca de Mídia"
+            >
+              <ui-icon name="folder" />
+            </button>
+
+            <button
+              type="button"
+              aria-label="Pesquisar aplicativos"
+              (click)="openHomePanel('search')"
+              title="Pesquisar aplicativos"
+            >
+              <ui-icon name="search" />
+            </button>
+
+            <a
+              routerLink="/about"
+              class="tech-user-btn"
+              aria-label="Perfil do usuário"
+              title="Perfil do Usuário"
+            >
+              <span class="tech-user-face">
+                <span class="face-eye left"></span>
+                <span class="face-eye right"></span>
+                <span class="face-mouth"></span>
+              </span>
+              <span class="user-text">User</span>
+            </a>
+
+            <a
+              routerLink="/technologies"
+              class="active"
+              aria-current="page"
+              aria-label="Minhas tecnologias"
+              title="Minhas tecnologias"
+            >
+              <ui-icon name="trophy" />
+            </a>
+
+            <button
+              type="button"
+              aria-label="Configurações"
+              (click)="openHomePanel('settings')"
+              title="Configurações"
+            >
+              <ui-icon name="settings" />
+            </button>
+          </nav>
+
+          <div class="tech-clock-area">
+            <time>{{ clock() }}</time>
+          </div>
+        </header>
+
+        <!-- Conteúdo principal em carrossel -->
+        <section class="tech-stage" aria-labelledby="tech-page-title">
+          <div class="tech-heading-block">
+            <div class="tech-heading-lead">
+              <ui-icon name="layers" class="tech-heading-icon" />
+              <div class="tech-heading-copy">
+                <h1 id="tech-page-title">Minhas tecnologias</h1>
+                <p>Stack técnica, linguagens e ferramentas que aplico em produção e projetos.</p>
+              </div>
+            </div>
+            <div class="tech-heading-actions">
+              <div class="tech-filter-dropdown" (click)="$event.stopPropagation()">
+                <button
+                  type="button"
+                  class="tech-filter-trigger"
+                  [class.open]="filterMenuOpen()"
+                  [class.has-filter]="selectedCategory() !== 'Todas'"
+                  [attr.aria-expanded]="filterMenuOpen()"
+                  aria-haspopup="menu"
+                  (click)="toggleFilterMenu()"
+                >
+                  <ui-icon name="filter" />
+                  <span>{{ selectedCategory() === 'Todas' ? 'Filtrar' : selectedCategory() }}</span>
+                  <ui-icon name="chevronDown" class="filter-chevron" />
+                </button>
+
+                @if (filterMenuOpen()) {
+                  <div class="tech-filter-menu" role="menu" aria-label="Filtrar por tipo">
+                    @for (filter of techFilters; track filter) {
+                      <button
+                        type="button"
+                        class="tech-filter-option"
+                        role="menuitemradio"
+                        [class.active]="selectedCategory() === filter"
+                        [attr.aria-checked]="selectedCategory() === filter"
+                        (click)="setTechFilter(filter)"
+                      >
+                        <span>{{ filter }}</span>
+                        <span class="tech-filter-count">{{ getFilterCount(filter) }}</span>
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+
+              <span class="tech-counter-pill">
+                {{ selectedTechIndex() + 1 }} / {{ filteredTechnologies().length }} · {{ selectedTechnology().category }}
+              </span>
+            </div>
+          </div>
+
+          <div class="tech-carousel-shell">
+            <button
+              type="button"
+              class="carousel-arrow"
+              aria-label="Página anterior de tecnologias"
+              [disabled]="techPage() === 0"
+              (click)="prevTechPage()"
+            >
+              <ui-icon name="chevronLeft" />
+            </button>
+
+            <div class="tech-cards-row" role="list" aria-label="Lista de tecnologias">
+              @for (tech of visibleTechnologies(); track tech.name) {
+                <div
+                  class="uiverse-card"
+                  role="listitem"
+                  [class.selected]="selectedTechnology().name === tech.name"
+                  [class.flipped]="flippedTech() === tech.name"
+                >
+                  <button
+                    type="button"
+                    class="uiverse-card-btn"
+                    [attr.aria-label]="tech.name + ' - ' + (flippedTech() === tech.name ? 'Ocultar detalhes' : 'Ver detalhes')"
+                    [attr.aria-pressed]="flippedTech() === tech.name"
+                    (click)="onTechCardClick(tech)"
+                  >
+                    <!-- Frente do card -->
+                    <div class="uiverse-face-front">
+                      <svg class="card-silk-svg" viewBox="0 0 240 340" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M-10,120 C24,78 72,62 128,44 C156,35 178,18 194,-10" fill="none" stroke="rgba(224,142,90,0.28)" stroke-width="1"/>
+                        <path d="M126,348 C156,310 184,288 250,264" fill="none" stroke="rgba(224,142,90,0.2)" stroke-width="1"/>
+                      </svg>
+
+                      <div class="uiverse-front-inner">
+                        <span class="card-top-pill">{{ tech.category }}</span>
+
+                        <div class="uiverse-front-center">
+                          <div class="tech-logo-wrap">
+                            @if (tech.iconUrl && !failedIcons().has(tech.name)) {
+                              <img
+                                class="tech-logo-img"
+                                [class.invert-icon]="tech.name === 'GitHub'"
+                                [class.scale-icon]="tech.name === 'Clean Architecture'"
+                                [src]="tech.iconUrl"
+                                [alt]="tech.name"
+                                loading="lazy"
+                                (error)="onTechIconError(tech.name)"
+                              >
+                            } @else {
+                              <span class="tech-logo-fallback">{{ tech.icon }}</span>
+                            }
+                          </div>
+                          <h2 class="tech-name">{{ tech.name }}</h2>
+                          <span class="tech-category-mini">{{ tech.category }}</span>
+                          <span class="card-copper-line" aria-hidden="true"></span>
+                        </div>
+
+                        <div class="uiverse-front-hint">
+                          <span class="action-key-badge">Enter</span>
+                          <span>Ver detalhes</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Verso do card -->
+                    <div class="uiverse-face-back">
+                      <div class="uiverse-back-content">
+                        <span class="uiverse-badge">{{ tech.category }}</span>
+
+                        <div class="uiverse-back-panel">
+                          <div class="uiverse-back-head">
+                            <div class="uiverse-back-brand">
+                              @if (tech.iconUrl && !failedIcons().has(tech.name)) {
+                                <img
+                                  class="uiverse-back-logo"
+                                  [class.invert-icon]="tech.name === 'GitHub'"
+                                  [class.scale-icon]="tech.name === 'Clean Architecture'"
+                                  [src]="tech.iconUrl"
+                                  [alt]="tech.name"
+                                  loading="lazy"
+                                  (error)="onTechIconError(tech.name)"
+                                >
+                              } @else {
+                                <span class="uiverse-back-fallback">{{ tech.icon }}</span>
+                              }
+                              <span class="uiverse-back-sep" aria-hidden="true"></span>
+                              <strong>{{ tech.name }}</strong>
+                            </div>
+                            <span class="action-key-badge">Enter</span>
+                          </div>
+
+                          <div class="uiverse-back-body">
+                            <div class="uiverse-back-section">
+                              <span class="uiverse-usage-label">
+                                <ui-icon name="layers" />
+                                <span>Para que uso</span>
+                              </span>
+                              <p class="uiverse-usage-text">{{ tech.usage }}</p>
+                            </div>
+
+                            <div class="uiverse-card-footer">
+                              <span class="uiverse-contact-label">
+                                <ui-icon name="briefcase" />
+                                <span>Onde uso</span>
+                              </span>
+                              <span class="tech-contact-badge">
+                                {{ techContactLabel(tech.contact) }}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="carousel-arrow"
+              aria-label="Próxima página de tecnologias"
+              [disabled]="techPage() >= techPages().length - 1"
+              (click)="nextTechPage()"
+            >
+              <ui-icon name="chevronRight" />
+            </button>
+          </div>
+
+          <div
+            class="tech-pagination"
+            [class.hidden]="techPages().length <= 1"
+            role="tablist"
+            aria-label="Páginas de tecnologias"
+          >
+            @for (pageIdx of techPages(); track pageIdx) {
+              <button
+                type="button"
+                class="tech-dot-btn"
+                role="tab"
+                [class.active]="techPage() === pageIdx"
+                [attr.aria-selected]="techPage() === pageIdx"
+                [attr.aria-label]="'Página ' + (pageIdx + 1)"
+                (click)="goToTechPage(pageIdx)"
+              ></button>
+            }
+          </div>
+        </section>
+
+        <footer class="tech-footer">
+          <div class="tech-footer-prompts">
+            <span class="tech-prompt-item">
+              <span class="tech-prompt-key">Enter</span>
+              <span>{{ flippedTech() ? 'Virar para frente' : 'Ver detalhes' }}</span>
+            </span>
+            <span class="tech-prompt-item">
+              <span class="tech-prompt-key">← →</span>
+              <span>Selecionar</span>
+            </span>
+            <span class="tech-prompt-item">
+              <span class="tech-prompt-key">Esc</span>
+              <span>Voltar</span>
+            </span>
+          </div>
+        </footer>
       } @else {
         <!-- Demais telas internas do sistema -->
         <header class="content-header">
@@ -376,28 +679,6 @@ import { ConsoleStore } from '../../core/state/console.store';
                 <a routerLink="/contact" class="text-link">Abrir contatos ↗</a>
               </section>
             </div>
-          } @else if (page === 'technologies') {
-            <p class="lead">Uma biblioteca para transformar ideias em experiências.</p>
-            @for (category of categories; track category) {
-              <section class="technology-category">
-                <h2>{{ category }}</h2>
-                <div class="technology-grid">
-                  @for (tech of technologies; track tech.name) {
-                    @if (tech.category === category) {
-                      <button
-                        class="technology-card"
-                        [attr.aria-pressed]="selectedTech === tech.name"
-                        (click)="selectedTech = selectedTech === tech.name ? '' : tech.name"
-                      >
-                        <span class="technology-icon">{{ tech.icon }}</span>
-                        <strong>{{ tech.name }}</strong>
-                        <small>{{ selectedTech === tech.name ? (tech.description || tech.category) : 'Ver categoria' }}</small>
-                      </button>
-                    }
-                  }
-                </div>
-              </section>
-            }
           } @else if (page === 'experience') {
             <p class="lead">Cada etapa traz novas formas de construir.</p>
             @for (item of experience; track $index) {
@@ -501,7 +782,43 @@ export class Content {
   readonly experience = experience;
   readonly education = education;
   readonly safe = safeUrl;
-  selectedTech = '';
+  readonly firstProjectSlug = projects[0]?.slug ?? 'vetra-ai';
+  readonly displayUserName = profile.name.startsWith('[') ? 'Visitante' : profile.name;
+
+  readonly techPageSize = 5;
+  readonly techFilters = [
+    'Todas',
+    'Backend & IA',
+    'Backend',
+    'DevOps e ferramentas',
+    'Arquitetura',
+    'Banco de dados',
+    'Frontend',
+  ];
+  readonly selectedCategory = signal<string>('Todas');
+  readonly filterMenuOpen = signal(false);
+  readonly selectedTechIndex = signal(0);
+  readonly flippedTech = signal('');
+  readonly failedIcons = signal<Set<string>>(new Set());
+  readonly clock = signal('');
+
+  readonly filteredTechnologies = computed(() =>
+    technologies.filter(t => this.matchesTechFilter(t, this.selectedCategory()))
+  );
+  readonly techPages = computed(() =>
+    Array.from(
+      { length: Math.max(1, Math.ceil(this.filteredTechnologies().length / this.techPageSize)) },
+      (_, i) => i
+    )
+  );
+  readonly techPage = computed(() => Math.floor(this.selectedTechIndex() / this.techPageSize));
+  readonly selectedTechnology = computed(
+    () => this.filteredTechnologies()[this.selectedTechIndex()] ?? this.filteredTechnologies()[0]
+  );
+  readonly visibleTechnologies = computed(() => {
+    const start = this.techPage() * this.techPageSize;
+    return this.filteredTechnologies().slice(start, start + this.techPageSize);
+  });
   readonly availableContacts = contacts.filter(
     c =>
       c.enabled &&
@@ -520,9 +837,11 @@ export class Content {
   );
   readonly progress = signal(this.unlockState() === 'unlocked' ? 100 : 0);
   readonly trophyVisible = signal(false);
+  readonly mediaNoticeVisible = signal(false);
 
   private rafId = 0;
   private trophyTimer: ReturnType<typeof setTimeout> | undefined;
+  private mediaNoticeTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
     if (this.project) {
@@ -537,9 +856,18 @@ export class Content {
       content: this.project?.description ?? 'Explore ' + this.title + ' no portfólio Dev Console.',
     });
 
+    const tick = () =>
+      this.clock.set(
+        new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      );
+    tick();
+    const clockTimer = setInterval(tick, 30000);
+
     inject(DestroyRef).onDestroy(() => {
+      clearInterval(clockTimer);
       cancelAnimationFrame(this.rafId);
       clearTimeout(this.trophyTimer);
+      clearTimeout(this.mediaNoticeTimer);
     });
   }
 
@@ -585,6 +913,9 @@ export class Content {
 
   getSkillIconUrl(tech: string): string {
     const t = tech.toLowerCase();
+    if (t.includes('rabbitmq')) {
+      return 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rabbitmq/rabbitmq-original.svg';
+    }
     let id = 'devicon';
     if (t.includes('angular')) id = 'angular';
     else if (t.includes('typescript')) id = 'ts';
@@ -603,6 +934,11 @@ export class Content {
   back() {
     this.sound.playBack();
     void this.router.navigateByUrl('/home');
+  }
+
+  backHistory() {
+    this.sound.playBack();
+    this.navigation.back();
   }
 
   scrollToSpecs() {
@@ -632,8 +968,17 @@ export class Content {
       this.sound.playConfirm();
       this.mediaOpen.set(true);
     } else {
-      this.scrollToSpecs();
+      this.sound.playBack();
+      this.mediaNoticeVisible.set(true);
+      clearTimeout(this.mediaNoticeTimer);
+      this.mediaNoticeTimer = setTimeout(() => this.mediaNoticeVisible.set(false), 4200);
     }
+  }
+
+  closeMediaNotice() {
+    clearTimeout(this.mediaNoticeTimer);
+    this.mediaNoticeVisible.set(false);
+    this.sound.playBack();
   }
 
   closeMedia() {
@@ -665,7 +1010,7 @@ export class Content {
 
   private focusNextButton(direction: 1 | -1): boolean {
     const focusable = Array.from(
-      document.querySelectorAll<HTMLElement>('.access-action .access-button, .access-action .hero-like-btn')
+      document.querySelectorAll<HTMLElement>('.access-action .access-button:not(:disabled), .access-action .hero-like-btn:not(:disabled)')
     ).filter(el => el.offsetParent !== null);
     if (!focusable.length) return false;
     const currentIndex = focusable.findIndex(el => el === document.activeElement);
@@ -690,6 +1035,110 @@ export class Content {
     (e.target as HTMLImageElement).src = '/images/projects/fallback.svg';
   }
 
+  goToHomeTab(tab: 'games' | 'media') {
+    this.store.setTab(tab);
+    this.sound.playConfirm();
+    void this.router.navigateByUrl('/home');
+  }
+
+  openHomePanel(panel: 'search' | 'settings') {
+    this.store.requestedPanel.set(panel);
+    this.sound.playConfirm();
+    void this.router.navigateByUrl('/home');
+  }
+
+  onTechIconError(name: string) {
+    this.failedIcons.update(prev => {
+      const next = new Set(prev);
+      next.add(name);
+      return next;
+    });
+  }
+
+  techContactLabel(contact: TechnologyContact): string {
+    if (contact === 'Ambos') return 'Trabalho e Projetos';
+    return contact;
+  }
+
+  toggleFilterMenu() {
+    this.filterMenuOpen.update(v => !v);
+    this.sound.playMove();
+  }
+
+  private matchesTechFilter(tech: Technology, filter: string): boolean {
+    if (filter === 'Todas') return true;
+    return tech.category === filter || !!tech.filterCategories?.includes(filter);
+  }
+
+  getFilterCount(category: string): number {
+    return technologies.filter(t => this.matchesTechFilter(t, category)).length;
+  }
+
+  setTechFilter(category: string) {
+    this.filterMenuOpen.set(false);
+    if (this.selectedCategory() === category) return;
+    this.selectedCategory.set(category);
+    this.selectedTechIndex.set(0);
+    this.flippedTech.set('');
+    this.sound.playMove();
+  }
+
+  @HostListener('document:click')
+  closeFilterMenuOnOutsideClick() {
+    if (this.filterMenuOpen()) {
+      this.filterMenuOpen.set(false);
+    }
+  }
+
+  onTechCardClick(tech: Technology) {
+    const list = this.filteredTechnologies();
+    const index = list.findIndex(t => t.name === tech.name);
+    if (index === -1) return;
+    if (this.selectedTechIndex() !== index) {
+      this.selectedTechIndex.set(index);
+      this.flippedTech.set('');
+      this.sound.playMove();
+      return;
+    }
+    this.toggleFlipCurrentTech();
+  }
+
+  toggleFlipCurrentTech() {
+    const current = this.selectedTechnology();
+    if (!current) return;
+    if (this.flippedTech() === current.name) {
+      this.flippedTech.set('');
+      this.sound.playBack();
+    } else {
+      this.flippedTech.set(current.name);
+      this.sound.playConfirm();
+    }
+  }
+
+  moveTechSelection(delta: 1 | -1) {
+    const list = this.filteredTechnologies();
+    if (!list.length) return;
+    const next = (this.selectedTechIndex() + delta + list.length) % list.length;
+    this.selectedTechIndex.set(next);
+    this.flippedTech.set('');
+    this.sound.playMove();
+  }
+
+  goToTechPage(pageIdx: number) {
+    if (pageIdx < 0 || pageIdx >= this.techPages().length) return;
+    this.selectedTechIndex.set(pageIdx * this.techPageSize);
+    this.flippedTech.set('');
+    this.sound.playMove();
+  }
+
+  prevTechPage() {
+    this.goToTechPage(this.techPage() - 1);
+  }
+
+  nextTechPage() {
+    this.goToTechPage(this.techPage() + 1);
+  }
+
   @HostListener('document:keydown', ['$event'])
   key(e: KeyboardEvent) {
     if ((e.target as HTMLElement)?.matches('input,textarea,[contenteditable]')) {
@@ -700,8 +1149,62 @@ export class Content {
       e.preventDefault();
       if (this.mediaOpen()) {
         this.closeMedia();
+      } else if (this.page === 'technologies' && this.filterMenuOpen()) {
+        this.filterMenuOpen.set(false);
+        this.sound.playBack();
+      } else if (this.page === 'technologies' && this.flippedTech()) {
+        this.flippedTech.set('');
+        this.sound.playBack();
       } else {
-        this.back();
+        this.backHistory();
+      }
+      return;
+    }
+
+    if (this.page === 'technologies') {
+      const activeEl = document.activeElement as HTMLElement | null;
+      const inTopBar = !!activeEl?.closest('.tech-function-bar');
+
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!inTopBar) {
+          document.querySelector<HTMLElement>('.tech-function-items button, .tech-function-items a')?.focus();
+          this.sound.playMove();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (inTopBar) {
+          document.querySelector<HTMLElement>('.uiverse-card.selected .uiverse-card-btn')?.focus();
+          this.sound.playMove();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (inTopBar) {
+          const items = Array.from(
+            document.querySelectorAll<HTMLElement>('.tech-function-bar button, .tech-function-bar a')
+          );
+          const idx = items.indexOf(activeEl!);
+          const delta = e.key === 'ArrowRight' ? 1 : -1;
+          items[(idx + delta + items.length) % items.length]?.focus();
+          this.sound.playMove();
+        } else {
+          this.moveTechSelection(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      } else if (e.key === 'Enter') {
+        if (
+          activeEl &&
+          activeEl.matches('.tech-function-bar a, .tech-function-bar button, .tech-filter-trigger, .tech-filter-option, .carousel-arrow, .tech-dot-btn')
+        ) {
+          return;
+        }
+        e.preventDefault();
+        this.toggleFlipCurrentTech();
       }
       return;
     }
@@ -726,20 +1229,31 @@ export class Content {
       e.preventDefault();
       const backBtn = document.querySelector<HTMLElement>('.project-top-bar .back-button');
       const mediaBtn = document.querySelector<HTMLElement>('.media-top-cue');
-      const actionBtn = document.querySelector<HTMLElement>('.access-action .access-button, .access-action .hero-like-btn');
+      const actionBtn = document.querySelector<HTMLElement>(
+        '.access-action .access-button:not(:disabled), .access-action .hero-like-btn:not(:disabled)'
+      );
       if (document.activeElement === backBtn || document.activeElement === mediaBtn) {
-        actionBtn?.focus();
-        this.sound.playMove();
+        if (actionBtn) {
+          actionBtn.focus();
+          this.sound.playMove();
+        } else {
+          this.scrollToSpecs();
+        }
       } else {
         this.scrollToSpecs();
       }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       const backBtn = document.querySelector<HTMLElement>('.project-top-bar .back-button');
+      const actionBtn = document.querySelector<HTMLElement>(
+        '.access-action .access-button:not(:disabled), .access-action .hero-like-btn:not(:disabled)'
+      );
       if (window.scrollY > 80) {
         this.scrollToHero();
+        actionBtn?.focus({ preventScroll: true });
+      } else {
+        backBtn?.focus();
       }
-      backBtn?.focus();
       this.sound.playMove();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
